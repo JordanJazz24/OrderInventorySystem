@@ -1,0 +1,234 @@
+### Product API Examples
+### Base URL: http://localhost:5001
+
+### Health Check
+GET http://localhost:5001/
+
+### 1. Get All Products
+GET http://localhost:5001/api/products
+
+### 2. Get Active Products Only
+GET http://localhost:5001/api/products/active
+
+### 3. Get Product by ID
+GET http://localhost:5001/api/products/1
+
+### 4. Get Products by Category
+GET http://localhost:5001/api/products/category/Electronics
+
+### 5. Create New Product
+POST http://localhost:5001/api/products
+Content-Type: application/json
+
+{
+  "name": "Wireless Headset",
+  "description": "High-quality wireless gaming headset",
+  "price": 89.99,
+  "stock": 50,
+  "category": "Audio"
+}
+
+### 6. Update Product
+PUT http://localhost:5001/api/products/1
+Content-Type: application/json
+
+{
+  "name": "Laptop Dell XPS 15 Updated",
+  "description": "Updated description",
+  "price": 1599.99,
+  "category": "Electronics"
+}
+
+### 7. Increase Product Stock
+POST http://localhost:5001/api/products/1/stock/increase
+Content-Type: application/json
+
+{
+  "quantity": 10
+}
+
+### 8. Decrease Product Stock
+POST http://localhost:5001/api/products/1/stock/decrease
+Content-Type: application/json
+
+{
+  "quantity": 5
+}
+
+### 9. Activate Product
+POST http://localhost:5001/api/products/16/activate
+
+### 10. Deactivate Product
+POST http://localhost:5001/api/products/1/deactivate
+
+### 11. Delete Product
+DELETE http://localhost:5001/api/products/17
+
+###############################################
+### Order API Examples
+### Base URL: http://localhost:5000
+
+### Health Check
+GET http://localhost:5000/
+
+### 1. Get All Orders
+GET http://localhost:5000/api/orders
+
+### 2. Get Order by ID
+GET http://localhost:5000/api/orders/1
+
+### 3. Get Order by Order Number
+GET http://localhost:5000/api/orders/number/ORD-20240214-ABC12345
+
+### 4. Get Orders by Customer Email
+GET http://localhost:5000/api/orders/customer/john.doe@example.com
+
+### 5. Create New Order (Single Item)
+POST http://localhost:5000/api/orders
+Content-Type: application/json
+
+{
+  "customerName": "John Doe",
+  "customerEmail": "john.doe@example.com",
+  "orderItems": [
+    {
+      "productId": 1,
+      "quantity": 2
+    }
+  ]
+}
+
+### 6. Create New Order (Multiple Items)
+POST http://localhost:5000/api/orders
+Content-Type: application/json
+
+{
+  "customerName": "Jane Smith",
+  "customerEmail": "jane.smith@example.com",
+  "orderItems": [
+    {
+      "productId": 1,
+      "quantity": 1
+    },
+    {
+      "productId": 4,
+      "quantity": 2
+    },
+    {
+      "productId": 7,
+      "quantity": 1
+    }
+  ]
+}
+
+### 7. Confirm Order (Pending ? Confirmed)
+POST http://localhost:5000/api/orders/1/confirm
+
+### 8. Process Order (Confirmed ? Processing)
+POST http://localhost:5000/api/orders/1/process
+
+### 9. Complete Order (Processing ? Completed)
+POST http://localhost:5000/api/orders/1/complete
+
+### 10. Cancel Order
+POST http://localhost:5000/api/orders/2/cancel
+
+###############################################
+### Complete Workflow Example
+
+### Step 1: Create a product
+POST http://localhost:5001/api/products
+Content-Type: application/json
+
+{
+  "name": "Test Product",
+  "description": "Product for testing workflow",
+  "price": 99.99,
+  "stock": 100,
+  "category": "Test"
+}
+
+### Step 2: Verify product exists (use ID from Step 1 response)
+GET http://localhost:5001/api/products/18
+
+### Step 3: Create an order with the product
+POST http://localhost:5000/api/orders
+Content-Type: application/json
+
+{
+  "customerName": "Test Customer",
+  "customerEmail": "test@example.com",
+  "orderItems": [
+    {
+      "productId": 18,
+      "quantity": 5
+    }
+  ]
+}
+
+### Step 4: Confirm the order (use ID from Step 3 response)
+POST http://localhost:5000/api/orders/3/confirm
+
+### Step 5: Process the order
+POST http://localhost:5000/api/orders/3/process
+
+### Step 6: Complete the order
+POST http://localhost:5000/api/orders/3/complete
+
+### Step 7: Verify order status
+GET http://localhost:5000/api/orders/3
+
+###############################################
+### Error Scenarios (for testing)
+
+### Try to order more than available stock
+POST http://localhost:5000/api/orders
+Content-Type: application/json
+
+{
+  "customerName": "Test Customer",
+  "customerEmail": "test@example.com",
+  "orderItems": [
+    {
+      "productId": 1,
+      "quantity": 9999
+    }
+  ]
+}
+
+### Try to order inactive product
+POST http://localhost:5000/api/orders
+Content-Type: application/json
+
+{
+  "customerName": "Test Customer",
+  "customerEmail": "test@example.com",
+  "orderItems": [
+    {
+      "productId": 16,
+      "quantity": 1
+    }
+  ]
+}
+
+### Try to order non-existent product
+POST http://localhost:5000/api/orders
+Content-Type: application/json
+
+{
+  "customerName": "Test Customer",
+  "customerEmail": "test@example.com",
+  "orderItems": [
+    {
+      "productId": 9999,
+      "quantity": 1
+    }
+  ]
+}
+
+### Try to confirm already confirmed order
+POST http://localhost:5000/api/orders/1/confirm
+POST http://localhost:5000/api/orders/1/confirm
+
+### Try to complete order without processing
+POST http://localhost:5000/api/orders/1/complete

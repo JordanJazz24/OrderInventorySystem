@@ -1,0 +1,7 @@
+@Order.API_HostAddress = http://localhost:5002
+
+### Health Check
+GET {{Order.API_HostAddress}}/
+Accept: application/json
+
+###
