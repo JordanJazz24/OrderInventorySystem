@@ -306,41 +306,11 @@ OrderInventorySystem/
 ### Swagger UI - Order API
 ![Order API Swagger](docs/images/order-swagger.png)
 
-### Creating an Order
-![Create Order](docs/images/create-order.png)
 
----
-
-## 🔮 Future Improvements
-
-### Short Term
-- [ ] Add FluentValidation for DTOs
-- [ ] Implement Unit Tests (xUnit)
-- [ ] Add Integration Tests
-- [ ] Implement Health Checks
-- [ ] Add API Versioning
-
-### Medium Term
-- [ ] Implement RabbitMQ for asynchronous communication
-- [ ] Add event-driven architecture (OrderCreated, StockUpdated events)
-- [ ] Implement API Gateway (Ocelot/YARP)
-- [ ] Add Authentication/Authorization (JWT)
-- [ ] Implement Logging with Serilog
-- [ ] Add Distributed Tracing (OpenTelemetry)
-
-### Long Term
-- [ ] Implement CQRS pattern with MediatR
-- [ ] Add Event Sourcing
-- [ ] Implement Saga Pattern for distributed transactions
-- [ ] Add Redis for caching
-- [ ] Implement Circuit Breaker with Polly
-- [ ] Add Kubernetes deployment manifests
-
----
 
 ## 👨‍💻 Author
 
-**[Your Name]**
+**Jordan Alvarez**
 - GitHub: [@JordanJazz24](https://github.com/JordanJazz24)
 - LinkedIn: [Your LinkedIn](https://www.linkedin.com/in/jordan-ag/)
 - Email: jalvarezg24@proton.me
@@ -349,6 +319,6 @@ OrderInventorySystem/
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License.
 
 ---
