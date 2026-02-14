@@ -1,8 +1,8 @@
-# ??? Order-Inventory System
+# 📦 Order-Inventory System
 
 A microservices-based educational project demonstrating modern distributed system architecture using .NET 8, Docker, and SQL Server.
 
-## ?? Table of Contents
+## 📋 Table of Contents
 
 - [Overview](#overview)
 - [Architecture](#architecture)
@@ -16,7 +16,7 @@ A microservices-based educational project demonstrating modern distributed syste
 
 ---
 
-## ?? Overview
+## 🌐 Overview
 
 This project implements a simplified e-commerce system split into two independent microservices:
 
@@ -32,43 +32,43 @@ The system demonstrates key microservices concepts including:
 
 ---
 
-## ??? Architecture
+## 🏗️ Architecture
 
 ```
-???????????????????????????????????????????????????????????????
-?                    Docker Network                           ?
-?                                                             ?
-?  ???????????????         HTTP           ????????????????  ?
-?  ?  Order.API  ? ????????????????????>  ? Product.API  ?  ?
-?  ? (Port 5000) ?   Stock Validation     ? (Port 5001)  ?  ?
-?  ???????????????                        ????????????????  ?
-?         ?                                      ?           ?
-?         ?                                      ?           ?
-?         ?                                      ?           ?
-?    ???????????                           ????????????     ?
-?    ? OrderDb ?                           ?ProductDb ?     ?
-?    ???????????                           ????????????     ?
-?         ?                                      ?           ?
-?         ?                                      ?           ?
-?         ????????????????????????????????????????           ?
-?                        ?                                   ?
-?                ??????????????????                          ?
-?                ?   SQL Server   ?                          ?
-?                ?  (Port 1433)   ?                          ?
-?                ??????????????????                          ?
-???????????????????????????????????????????????????????????????
+┌─────────────────────────────────────────────────────────────┐
+│                    Docker Network                           │
+│                                                             │
+│  ┌───────┐         HTTP           ┌────────────┐  │
+│  │  Order.API  │ ──────────────>  │ Product.API  │  │
+│  │ (Port 5000) │   Stock Validation     │ (Port 5001)  │  │
+│  └───────┘                        └────────────┘  │
+│         │                                      │           │
+│         │                                      │           │
+│         │                                      │           │
+│    ┌─────────┐                           ┌──────────┐     │
+│    │ OrderDb │                           │ProductDb │     │
+│    └─────────┘                           └──────────┘     │
+│         │                                      │           │
+│         │                                      │           │
+│         └──────────────────────────────────────┘           │
+│                        │                                   │
+│                ┌────────────┐                          │
+│                │   SQL Server   │                          │
+│                │  (Port 1433)   │                          │
+│                └────────────┘                          │
+└─────────────────────────────────────────────────────────────┘
 ```
 
 ### Design Principles
 
 - **Database per Service**: Each microservice has its own database
-- **Clean Architecture**: Domain ? Application ? Infrastructure layers
+- **Clean Architecture**: Domain → Application → Infrastructure layers
 - **Repository Pattern**: Abstraction over data access
 - **Dependency Injection**: Loose coupling between components
 
 ---
 
-## ??? Technologies
+## 🛠️ Technologies
 
 ### Core Stack
 - **.NET 8**: Latest LTS version of .NET
@@ -89,34 +89,34 @@ The system demonstrates key microservices concepts including:
 
 ---
 
-## ? Features
+## ✨ Features
 
 ### Product.API
-- ? Full CRUD operations for products
-- ? Stock management (increase/decrease)
-- ? Product activation/deactivation
-- ? Category filtering
-- ? Active products listing
-- ? Automatic seed data (17 sample products)
+- ✅ Full CRUD operations for products
+- ✅ Stock management (increase/decrease)
+- ✅ Product activation/deactivation
+- ✅ Category filtering
+- ✅ Active products listing
+- ✅ Automatic seed data (17 sample products)
 
 ### Order.API
-- ? Create orders with multiple items
-- ? Real-time stock validation via Product.API
-- ? Order state machine (Pending ? Confirmed ? Processing ? Completed)
-- ? Order cancellation
-- ? Customer order history
-- ? Automatic order number generation
-- ? Total amount calculation
+- ✅ Create orders with multiple items
+- ✅ Real-time stock validation via Product.API
+- ✅ Order state machine (Pending → Confirmed → Processing → Completed)
+- ✅ Order cancellation
+- ✅ Customer order history
+- ✅ Automatic order number generation
+- ✅ Total amount calculation
 
 ### Business Logic
-- ? Prevent orders with insufficient stock
-- ? Prevent modifications to non-pending orders
-- ? Automatic subtotal calculation per order item
-- ? State transition validation
+- ✅ Prevent orders with insufficient stock
+- ✅ Prevent modifications to non-pending orders
+- ✅ Automatic subtotal calculation per order item
+- ✅ State transition validation
 
 ---
 
-## ?? Getting Started
+## 🚀 Getting Started
 
 ### Prerequisites
 
@@ -178,7 +178,7 @@ The system demonstrates key microservices concepts including:
 
 ---
 
-## ?? API Documentation
+## 📚 API Documentation
 
 ### Product.API Endpoints
 
@@ -218,9 +218,9 @@ POST   /api/orders                    # Create new order
 
 #### Order Workflow
 ```http
-POST   /api/orders/{id}/confirm    # Confirm order (Pending ? Confirmed)
-POST   /api/orders/{id}/process    # Process order (Confirmed ? Processing)
-POST   /api/orders/{id}/complete   # Complete order (Processing ? Completed)
+POST   /api/orders/{id}/confirm    # Confirm order (Pending → Confirmed)
+POST   /api/orders/{id}/process    # Process order (Confirmed → Processing)
+POST   /api/orders/{id}/complete   # Complete order (Processing → Completed)
 POST   /api/orders/{id}/cancel     # Cancel order
 ```
 
@@ -259,46 +259,46 @@ POST /api/orders
 
 ---
 
-## ?? Project Structure
+## 📁 Project Structure
 
 ```
 OrderInventorySystem/
-??? src/
-?   ??? Services/
-?       ??? Order.API/
-?       ?   ??? Controllers/          # API endpoints
-?       ?   ??? Application/
-?       ?   ?   ??? DTOs/            # Data Transfer Objects
-?       ?   ?   ??? Interfaces/      # Service & Repository contracts
-?       ?   ?   ??? Services/        # Business logic
-?       ?   ??? Domain/
-?       ?   ?   ??? Entities/        # Domain models
-?       ?   ??? Infrastructure/
-?       ?   ?   ??? Data/            # DbContext & configurations
-?       ?   ?   ??? Repositories/    # Data access implementations
-?       ?   ??? Migrations/          # EF Core migrations
-?       ?
-?       ??? Product.API/
-?           ??? Controllers/
-?           ??? Application/
-?           ?   ??? DTOs/
-?           ?   ??? Interfaces/
-?           ?   ??? Services/
-?           ??? Domain/
-?           ?   ??? Entities/
-?           ??? Infrastructure/
-?           ?   ??? Data/
-?           ?   ??? Repositories/
-?           ??? Migrations/
-?
-??? docker-compose.yml               # Docker orchestration
-??? .dockerignore
-??? README.md
+├── src/
+│   └── Services/
+│       ├── Order.API/
+│       │   ├── Controllers/          # API endpoints
+│       │   ├── Application/
+│       │   │   ├── DTOs/            # Data Transfer Objects
+│       │   │   ├── Interfaces/      # Service & Repository contracts
+│       │   │   └── Services/        # Business logic
+│       │   ├── Domain/
+│       │   │   └── Entities/        # Domain models
+│       │   ├── Infrastructure/
+│       │   │   ├── Data/            # DbContext & configurations
+│       │   │   └── Repositories/    # Data access implementations
+│       │   └── Migrations/          # EF Core migrations
+│       │
+│       └── Product.API/
+│           ├── Controllers/
+│           ├── Application/
+│           │   ├── DTOs/
+│           │   ├── Interfaces/
+│           │   └── Services/
+│           ├── Domain/
+│           │   └── Entities/
+│           ├── Infrastructure/
+│           │   ├── Data/
+│           │   └── Repositories/
+│           └── Migrations/
+│
+├── docker-compose.yml               # Docker orchestration
+├── .dockerignore
+└── README.md
 ```
 
 ---
 
-## ?? Screenshots
+## 📸 Screenshots
 
 ### Swagger UI - Product API
 ![Product API Swagger](docs/images/product-swagger.png)
@@ -311,7 +311,7 @@ OrderInventorySystem/
 
 ---
 
-## ?? Future Improvements
+## 🔮 Future Improvements
 
 ### Short Term
 - [ ] Add FluentValidation for DTOs
@@ -338,7 +338,7 @@ OrderInventorySystem/
 
 ---
 
-## ????? Author
+## 👨‍💻 Author
 
 **[Your Name]**
 - GitHub: [@JordanJazz24](https://github.com/JordanJazz24)
@@ -347,7 +347,7 @@ OrderInventorySystem/
 
 ---
 
-## ?? License
+## 📄 License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
